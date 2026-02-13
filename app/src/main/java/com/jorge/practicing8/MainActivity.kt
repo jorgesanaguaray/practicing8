@@ -8,12 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
-import com.jorge.practicing8.authentication.data.repository.LoginRepositoryImpl
-import com.jorge.practicing8.authentication.domain.usecases.SaveUsernameAndPasswordUseCase
-import com.jorge.practicing8.authentication.domain.usecases.ValidatePasswordUseCase
-import com.jorge.practicing8.authentication.domain.usecases.ValidateUsernameUseCase
-import com.jorge.practicing8.authentication.presentation.login.LoginScreen
-import com.jorge.practicing8.authentication.presentation.login.LoginViewModel
+import androidx.navigation.compose.rememberNavController
+import com.jorge.practicing8.navigation.NavigationHost
+import com.jorge.practicing8.navigation.NavigationRoute
 import com.jorge.practicing8.ui.theme.Practicing8Theme
 
 class MainActivity : ComponentActivity() {
@@ -28,15 +25,11 @@ class MainActivity : ComponentActivity() {
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
-                    val viewModel = LoginViewModel(
-                        validateUsernameUseCase = ValidateUsernameUseCase(),
-                        validatePasswordUseCase = ValidatePasswordUseCase(),
-                        saveUsernameAndPasswordUseCase = SaveUsernameAndPasswordUseCase(LoginRepositoryImpl())
-                    )
-
-                    LoginScreen(
+                    val navController = rememberNavController()
+                    NavigationHost(
                         modifier = Modifier.padding(innerPadding),
-                        viewModel = viewModel
+                        navHostController = navController,
+                        startDestination = NavigationRoute.Onboarding
                     )
 
                 }

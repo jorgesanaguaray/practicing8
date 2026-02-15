@@ -8,9 +8,12 @@ import androidx.lifecycle.viewModelScope
 import com.jorge.practicing8.authentication.domain.usecases.SaveUsernameAndPasswordUseCase
 import com.jorge.practicing8.authentication.domain.usecases.ValidatePasswordUseCase
 import com.jorge.practicing8.authentication.domain.usecases.ValidateUsernameUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LoginViewModel (
+@HiltViewModel
+class LoginViewModel @Inject constructor (
     private val validateUsernameUseCase: ValidateUsernameUseCase,
     private val validatePasswordUseCase: ValidatePasswordUseCase,
     private val saveUsernameAndPasswordUseCase: SaveUsernameAndPasswordUseCase

@@ -73,10 +73,9 @@ dependencies {
     implementation(libs.androidx.navigation.compose.android)
     implementation(libs.accompanist.pager)
     implementation(libs.accompanist.pager.indicators)
-
     implementation(libs.hilt.android)
-    kapt(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
+    kapt(libs.hilt.compiler)
 
     // Test
     testImplementation(libs.junit)

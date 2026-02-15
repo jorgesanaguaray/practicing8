@@ -12,8 +12,9 @@ import com.jorge.practicing8.authentication.domain.usecases.ValidatePasswordUseC
 import com.jorge.practicing8.authentication.domain.usecases.ValidateUsernameUseCase
 import com.jorge.practicing8.authentication.presentation.login.LoginScreen
 import com.jorge.practicing8.authentication.presentation.login.LoginViewModel
+import com.jorge.practicing8.onboarding.presentation.OnboardingScreen
 
-val viewModel = LoginViewModel(
+val loginViewModel = LoginViewModel(
     validateUsernameUseCase = ValidateUsernameUseCase(),
     validatePasswordUseCase = ValidatePasswordUseCase(),
     saveUsernameAndPasswordUseCase = SaveUsernameAndPasswordUseCase(LoginRepositoryImpl())
@@ -29,14 +30,21 @@ fun NavigationHost(
     NavHost(navController = navHostController, startDestination = startDestination.route) {
 
         composable(NavigationRoute.Onboarding.route) {
-            Text(text = "Onboarding Screen", modifier = modifier)
+
+            OnboardingScreen(
+                modifier = modifier
+            ) {
+                navHostController.popBackStack()
+                navHostController.navigate(NavigationRoute.Login.route)
+            }
+
         }
 
         composable(NavigationRoute.Login.route) {
 
             LoginScreen(
                 modifier = modifier,
-                viewModel = viewModel
+                viewModel = loginViewModel
             )
 
         }

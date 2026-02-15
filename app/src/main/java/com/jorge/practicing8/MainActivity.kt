@@ -12,7 +12,9 @@ import androidx.navigation.compose.rememberNavController
 import com.jorge.practicing8.navigation.NavigationHost
 import com.jorge.practicing8.navigation.NavigationRoute
 import com.jorge.practicing8.ui.theme.Practicing8Theme
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {

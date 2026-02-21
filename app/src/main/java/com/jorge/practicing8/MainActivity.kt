@@ -47,7 +47,9 @@ class MainActivity : ComponentActivity() {
 
     private fun getStartDestination(): NavigationRoute {
 
-        return if (viewModel.hasSeenOnboarding) {
+        return if (viewModel.getUserId) {
+            NavigationRoute.Home
+        } else if (viewModel.hasSeenOnboarding) {
             NavigationRoute.Login
         } else {
             NavigationRoute.Onboarding

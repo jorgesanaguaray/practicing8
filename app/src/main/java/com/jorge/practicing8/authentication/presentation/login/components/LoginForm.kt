@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +18,8 @@ import com.jorge.practicing8.authentication.presentation.login.LoginState
 fun LoginForm(
     modifier: Modifier,
     state: LoginState,
-    event: (LoginEvent) -> Unit
+    event: (LoginEvent) -> Unit,
+    onRegister: () -> Unit
 ) {
 
     Column(
@@ -24,13 +27,18 @@ fun LoginForm(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        OutlinedTextField(value = state.username, onValueChange = { event(LoginEvent.UsernameChange(it)) })
+        OutlinedTextField(value = state.email, onValueChange = { event(LoginEvent.EmailChange(it)) })
+        if (state.emailError != null) Text(text = state.emailError)
         OutlinedTextField(value = state.password, onValueChange = { event(LoginEvent.PasswordChange(it)) })
-        Button(onClick = { event(LoginEvent.LogIn) }) {
+        if (state.passwordError != null) Text(text = state.passwordError)
+        Button(onClick = { event(LoginEvent.Login) }) {
             Text(text = "Log In")
         }
-        if (state.usernameError) Text(text = "Username Error")
-        if (state.passwordError) Text(text = "Password Error")
+        if (state.generalError != null) Text(text = state.generalError)
+        TextButton(onClick = onRegister) {
+            Text(text = "Don't you have an account? Register Here")
+        }
+        if (state.loading) CircularProgressIndicator()
     }
 
 }

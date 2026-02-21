@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "154681234372",
+    "project_id": "dailyhabits-c2337",
+    "storage_bucket": "dailyhabits-c2337.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:154681234372:android:43ffc949bf5e3ec0a90a91",
+        "android_client_info": {
+          "package_name": "com.jorge.practicing8"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCncq1NyXa0qdoZ7ZmlJ7QIHsomJxYPJ-o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

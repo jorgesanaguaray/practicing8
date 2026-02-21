@@ -15,9 +15,7 @@ fun OnboardingScreen(
 ) {
 
     LaunchedEffect(viewModel.hasSeenOnboarding) {
-        if (viewModel.hasSeenOnboarding) {
-            onFinish()
-        }
+        if (viewModel.hasSeenOnboarding) onFinish()
     }
 
     val posts = listOf(

@@ -7,6 +7,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.jorge.practicing8.authentication.presentation.login.LoginScreen
+import com.jorge.practicing8.authentication.presentation.register.RegisterScreen
 import com.jorge.practicing8.onboarding.presentation.OnboardingScreen
 
 @Composable
@@ -32,13 +33,37 @@ fun NavigationHost(
         composable(NavigationRoute.Login.route) {
 
             LoginScreen(
-                modifier = modifier
+                modifier = modifier,
+                onLogin = {
+                    navHostController.navigate(NavigationRoute.Home.route) {
+                        popUpTo(navHostController.graph.id) {
+                            inclusive = true
+                        }
+                    }
+                },
+                onRegister = {
+                    navHostController.navigate(NavigationRoute.Register.route)
+                }
             )
 
         }
 
         composable(NavigationRoute.Register.route) {
-            Text(text = "Register Screen", modifier = modifier)
+
+            RegisterScreen(
+                modifier = modifier,
+                onRegister = {
+                    navHostController.navigate(NavigationRoute.Home.route) {
+                        popUpTo(navHostController.graph.id) {
+                            inclusive = true
+                        }
+                    }
+                },
+                onLogin = {
+                    navHostController.navigate(NavigationRoute.Login.route)
+                }
+            )
+
         }
 
         composable(NavigationRoute.Home.route) {

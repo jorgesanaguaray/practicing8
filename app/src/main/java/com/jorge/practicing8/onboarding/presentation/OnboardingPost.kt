@@ -6,6 +6,6 @@ data class OnboardingPost(
 
     val title: String,
     val description: String,
-    @DrawableRes val image: Int
+    @param:DrawableRes val image: Int
 
 )

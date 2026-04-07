@@ -2,6 +2,7 @@ package com.jorge.practicing8.onboarding.data.repository
 
 import android.content.SharedPreferences
 import com.jorge.practicing8.onboarding.domain.repository.OnboardingRepository
+import androidx.core.content.edit
 
 class OnboardingRepositoryImpl(
     private val sharedPreferences: SharedPreferences
@@ -16,7 +17,7 @@ class OnboardingRepositoryImpl(
     }
 
     override fun completeOnboarding() {
-        sharedPreferences.edit().putBoolean(HAS_SEEN_ONBOARDING, true).apply()
+        sharedPreferences.edit { putBoolean(HAS_SEEN_ONBOARDING, true) }
     }
 
 }

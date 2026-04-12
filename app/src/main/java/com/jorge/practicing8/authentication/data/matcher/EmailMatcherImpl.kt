@@ -5,7 +5,7 @@ import com.jorge.practicing8.authentication.domain.matcher.EmailMatcher
 
 class EmailMatcherImpl: EmailMatcher {
 
-    override fun isValid(email: String): Boolean {
+    override fun validateEmail(email: String): Boolean {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 

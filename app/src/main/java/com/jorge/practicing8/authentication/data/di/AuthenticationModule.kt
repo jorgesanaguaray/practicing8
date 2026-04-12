@@ -33,18 +33,6 @@ object AuthenticationModule {
 
     @Provides
     @Singleton
-    fun provideValidateEmailUseCase(emailMatcher: EmailMatcher): ValidateEmailUseCase {
-        return ValidateEmailUseCase(emailMatcher)
-    }
-
-    @Provides
-    @Singleton
-    fun provideValidatePasswordUseCase(): ValidatePasswordUseCase {
-        return ValidatePasswordUseCase()
-    }
-
-    @Provides
-    @Singleton
     fun provideLoginUseCase(repository: AuthenticationRepository): LoginUseCase {
         return LoginUseCase(repository)
     }
@@ -59,6 +47,18 @@ object AuthenticationModule {
     @Singleton
     fun provideGetUserIdUseCase(repository: AuthenticationRepository): GetUserIdUseCase {
         return GetUserIdUseCase(repository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideValidateEmailUseCase(emailMatcher: EmailMatcher): ValidateEmailUseCase {
+        return ValidateEmailUseCase(emailMatcher)
+    }
+
+    @Provides
+    @Singleton
+    fun provideValidatePasswordUseCase(): ValidatePasswordUseCase {
+        return ValidatePasswordUseCase()
     }
 
 }

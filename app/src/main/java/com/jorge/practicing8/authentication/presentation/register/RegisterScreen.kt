@@ -14,11 +14,11 @@ fun RegisterScreen(
     onLogin: () -> Unit
 ) {
 
-    LaunchedEffect(viewModel.state.register) {
-        if (viewModel.state.register) onRegister()
-    }
-
     val state = viewModel.state
+
+    LaunchedEffect(state.register) {
+        if (state.register) onRegister()
+    }
 
     RegisterForm(
         modifier = modifier,
